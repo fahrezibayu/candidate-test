@@ -4,11 +4,81 @@
 		<meta charset="utf-8">
 		<title>3D Illustration Test</title>
 		<style>
-			body { margin: 0; }
+			:root {
+				color-scheme: dark;
+				--bg: #050505;
+				--panel: #000;
+				--text: #fff;
+				--label-size: 18px;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			body {
+				margin: 0;
+				min-height: 100vh;
+				display: grid;
+				place-items: center;
+				background: radial-gradient(circle at top, #121212 0%, var(--bg) 45%);
+				font-family: Arial, Helvetica, sans-serif;
+			}
+
+			#stage {
+				position: relative;
+				width: 793px;
+				height: 628px;
+				background: var(--panel);
+				overflow: hidden;
+				border-radius: 12px;
+				box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+			}
+
+			#stage canvas {
+				display: block;
+			}
+
+			.overlay {
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+			}
+
+			.measure-label {
+				position: absolute;
+				left: 0;
+				top: 0;
+				color: var(--text);
+				font-size: var(--label-size);
+				line-height: 1;
+				white-space: nowrap;
+				text-shadow:
+					-1px -1px 0 #000,
+					1px -1px 0 #000,
+					-1px 1px 0 #000,
+					1px 1px 0 #000,
+					0 0 6px rgba(0, 0, 0, 0.9);
+				transform-origin: center;
+			}
+
+			.status {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: var(--text);
+				font-size: 18px;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				text-shadow: 0 0 14px rgba(0, 0, 0, 0.9);
+			}
 		</style>
 	</head>
 	<body>
-        <div class="card p-3" id="illustration-3d-container"></div>
+        <div id="stage">
+            <div class="overlay" id="labels"></div>
+            <div class="overlay status" id="status">Loading Model</div>
+        </div>
 
         <!-- 3D Renderer -->
         <script type="importmap">
